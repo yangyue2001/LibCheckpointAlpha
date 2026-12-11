@@ -16,6 +16,12 @@ NutShell rv64imac (`-DCPU_NUTSHELL`; no V/F/PMP/stateen/envcfg restore):
 make clean && make nutshell
 ```
 
+RVB23 (`-DCPU_RVB23`; no Smstateen/Ssstateen restore). `DEFAULT_DTB=rvb23` or `rvb23-*` selects this target:
+
+```bash
+make clean && make rvb23
+```
+
 ## link the next level bootloader
 
 using the following command to build gcpt.bin, which could link next level bootloader, then gcpt.bin can be used boot directly

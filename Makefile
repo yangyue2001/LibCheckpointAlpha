@@ -39,8 +39,11 @@ INCLUDES  = $(addprefix -I, $(INC_DIR))
 CFLAGS   += -fno-PIE -mcmodel=medany -O2 -MMD -Wall -Werror $(INCLUDES)
 
 # make nutshell: NutShell rv64imac restorer (no V/F/PMP/stateen/envcfg).
+# make rvb23: RVB23 restorer. Smstateen/Ssstateen are not restored.
 ifeq ($(MAKECMDGOALS),nutshell)
 CFLAGS   += -march=rv64imac_zicsr -mabi=lp64 -DCPU_NUTSHELL
+else ifeq ($(MAKECMDGOALS),rvb23)
+CFLAGS   += -march=rv64gcv -DCPU_RVB23
 else
 CFLAGS   += -march=rv64gcv
 endif
@@ -73,7 +76,8 @@ $(BINARY): $(OBJS)
 
 app: $(BINARY)
 nutshell: app
+rvb23: app
 
-.PHONY: app nutshell clean
+.PHONY: app nutshell rvb23 clean
 clean:
 	-rm -rf $(BUILD_DIR)
